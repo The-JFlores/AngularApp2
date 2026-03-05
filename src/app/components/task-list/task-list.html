@@ -1,0 +1,16 @@
+<h2>Tasks</h2>
+
+<div *ngFor="let task of tasks$ | async"
+     [appHighlightPriority]="task.priority">
+
+  <h3 [style.textDecoration]="task.completed ? 'line-through' : 'none'">
+    {{task.title}}
+  </h3>
+
+  <p>{{task.description | truncate}}</p>
+
+  <button (click)="toggle(task)">
+    Complete
+  </button>
+
+</div>
